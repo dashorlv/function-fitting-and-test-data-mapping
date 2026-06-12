@@ -51,9 +51,9 @@ def main():
     data_analyser.describe_data(ideal_df, "ideal_data")
 
     data_visualiser = DataVisualiser()
-    # data_visualiser.scatter_plot_grid(training_df, 2)
-    # data_visualiser.scatter_plot_grid(ideal_df, 6 )
-    # data_visualiser.histogram_plot_grid(training_df, 2)
+    data_visualiser.scatter_plot_grid(training_df, 2)
+    data_visualiser.scatter_plot_grid(ideal_df, 6 )
+    data_visualiser.histogram_plot_grid(training_df, 2)
 
     data_analyser.describe_data(test_df, "test_data")
     data_visualiser.scatter_plot_grid(test_df, 1)
@@ -87,16 +87,10 @@ def main():
     # the largest deviation between training dataset and the ideal function chosen
     # for it by more than factor sqrt(2)
 
-    # data_analyser.describe_data(test_df, "test_data")
-
     print("Mapping each test point to the best fitted points from the selected ideal function.")
     selected_ideal_df = ideal_df[["x"] + list(summary_df["ideal_function"])]
     function_test_mapper = FunctionTestMapper(test_df, selected_ideal_df, summary_df)
-    # (intermediate_results,
     results = function_test_mapper.map_test_points()
-    # print("Intermediate dataframe shows all y-values and deviations for all mapped x-values.")
-    # print(intermediate_results.sort_values(by=["x"]).tail(30))
-    # print(intermediate_results)
     print("Final dataframe shows which ideal function is assigned to each test point.")
     print(results.sort_values(by=["x"]).tail(30))
     print(results)
@@ -108,7 +102,6 @@ def main():
 
 
     # Results visualisation
-    # data_visualiser.training_vs_ideal_plot(df_ideal=ideal_df, df_train=training_df, summary=summary_df, num_cols=2)
     data_visualiser.test_vs_ideal_plot(test_df, results)
 
 

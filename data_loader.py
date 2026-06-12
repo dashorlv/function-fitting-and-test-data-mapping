@@ -25,7 +25,7 @@ class DataLoader:
         try:
             df = pd.read_csv(file_path, sep = ",")
         except FileNotFoundError:
-            raise DataLoadError("File {} not found, all the files should be loaded".format(file_path), error_code=404)
+            raise DataLoadError("File {} not found, please make sure the file path is correct".format(file_path), error_code=404)
         except Exception as e:
             raise DataError(f"Error loading file: {file_path} - {e}") from e
         print(df)
